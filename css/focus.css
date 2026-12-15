@@ -1,0 +1,95 @@
+/* ============================================================
+   focus.css — Focus Areas section (dark background)
+   ============================================================ */
+
+.focus {
+    background: var(--bg-dark);
+    color: var(--text-light);
+}
+
+.focus .title {
+    color: var(--text-light);
+}
+
+.focus .title::before {
+    background: var(--accent);
+}
+
+/* ---------- Grid ---------- */
+.focus-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+/* ---------- Card ---------- */
+.focus-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 36px 24px;
+    text-align: center;
+    cursor: default;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.focus-card::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.focus-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(220,20,60,0.3);
+}
+
+.focus-card:hover::before {
+    transform: scaleX(1);
+}
+
+.focus-card .icon {
+    font-size: 42px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    transition: var(--transition);
+}
+
+.focus-card:hover .icon {
+    transform: scale(1.1);
+}
+
+.focus-card .card-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-family: var(--font-heading);
+}
+
+.focus-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    .focus-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 540px) {
+    .focus-grid {
+        grid-template-columns: 1fr;
+    }
+}

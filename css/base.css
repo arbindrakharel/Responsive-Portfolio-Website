@@ -1,0 +1,217 @@
+/* ============================================================
+   base.css — Reset, fonts, CSS variables, global utilities
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap');
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+    --accent:        #dc143c;   /* crimson */
+    --accent-dark:   #b01030;
+    --bg-dark:       #0d0d0d;
+    --bg-card:       #1a1a1a;
+    --bg-card-hover: #222;
+    --text-light:    #ffffff;
+    --text-muted:    #aaaaaa;
+    --text-dark:     #111111;
+    --border-light:  #2a2a2a;
+    --font-main:     'Poppins', sans-serif;
+    --font-heading:  'Ubuntu', sans-serif;
+    --radius:        8px;
+    --transition:    all 0.3s ease;
+    --shadow:        0 4px 20px rgba(0, 0, 0, 0.3);
+    --shadow-hover:  0 8px 30px rgba(220, 20, 60, 0.2);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    background: #fff;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ---------- Custom Scrollbar ---------- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-dark);
+}
+
+/* ---------- Global Layout ---------- */
+section {
+    padding: 90px 0;
+}
+
+.max-width {
+    max-width: 1200px;
+    padding: 0 60px;
+    margin: auto;
+}
+
+/* ---------- Section Title ---------- */
+section .title {
+    position: relative;
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 60px;
+    padding-bottom: 18px;
+    font-family: var(--font-heading);
+    color: inherit;
+}
+
+section .title::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+section .title::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.3;
+    border-radius: 2px;
+}
+
+/* ---------- Reusable Button ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 28px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    font-family: var(--font-main);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255,255,255,0.5);
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: #fff;
+}
+
+/* ---------- Scroll-up Button ---------- */
+.scroll-up-btn {
+    position: fixed;
+    height: 44px;
+    width: 44px;
+    background: var(--accent);
+    right: 28px;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    z-index: 9999;
+    font-size: 20px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.scroll-up-btn.show {
+    bottom: 36px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.scroll-up-btn:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+/* ---------- Tag / Pill ---------- */
+.tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(220, 20, 60, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(220, 20, 60, 0.25);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 4px 3px;
+    transition: var(--transition);
+}
+
+.tag:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ---------- Scroll-triggered fade-in (used by main.js) ---------- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

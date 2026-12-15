@@ -1,0 +1,216 @@
+/* ============================================================
+   contact.css — Contact section
+   ============================================================ */
+
+.contact {
+    background: #f9f9f9;
+    color: var(--text-dark);
+}
+
+.contact .title::before {
+    background: var(--accent);
+}
+
+/* ---------- Layout ---------- */
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+/* ---------- Left column ---------- */
+.contact-info .contact-lead {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-family: var(--font-heading);
+    margin-bottom: 10px;
+}
+
+.contact-info p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.75;
+    margin-bottom: 28px;
+}
+
+/* ---------- Info items ---------- */
+.contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.contact-item .c-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(220,20,60,0.08);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.contact-item .c-text .c-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+}
+
+.contact-item .c-text .c-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.contact-item .c-text .c-value a {
+    color: var(--text-dark);
+    transition: var(--transition);
+}
+
+.contact-item .c-text .c-value a:hover {
+    color: var(--accent);
+}
+
+/* ---------- Social icons ---------- */
+.contact-socials {
+    display: flex;
+    gap: 10px;
+}
+
+.contact-socials a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #666;
+    transition: var(--transition);
+}
+
+.contact-socials a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(220,20,60,0.05);
+    transform: translateY(-2px);
+}
+
+/* ---------- Right column — form ---------- */
+.contact-form {
+    background: #fff;
+    border-radius: 12px;
+    padding: 36px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.contact-form .form-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-family: var(--font-heading);
+    margin-bottom: 24px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 15px;
+    border: 1.5px solid #e5e5e5;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    background: #fafafa;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(220,20,60,0.08);
+}
+
+.form-group textarea {
+    height: 120px;
+    resize: vertical;
+    padding-top: 11px;
+}
+
+.form-submit {
+    width: 100%;
+    padding: 13px;
+    background: var(--accent);
+    color: #fff;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-main);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.form-submit:hover {
+    background: transparent;
+    color: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    .contact-form {
+        padding: 24px 20px;
+    }
+}

@@ -1,0 +1,94 @@
+/* ============================================================
+   skills.css — Technical Skills section
+   ============================================================ */
+
+.skills {
+    background: #f9f9f9;
+    color: var(--text-dark);
+}
+
+.skills .title::before {
+    background: var(--accent);
+}
+
+/* ---------- Intro text ---------- */
+.skills-intro {
+    text-align: center;
+    max-width: 620px;
+    margin: -30px auto 50px;
+    font-size: 15px;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* ---------- Categories grid ---------- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* ---------- Category card ---------- */
+.skill-category {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 26px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.skill-category:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(220,20,60,0.2);
+    transform: translateY(-3px);
+}
+
+.skill-category .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.skill-category .cat-header i {
+    font-size: 22px;
+    color: var(--accent);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(220,20,60,0.08);
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.skill-category .cat-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-family: var(--font-heading);
+}
+
+/* ---------- Tags inside category ---------- */
+.skill-category .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
